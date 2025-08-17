@@ -1,0 +1,19 @@
+local button = script.Parent
+local autoClicking = false
+local player = game.Players.LocalPlayer
+local replicatedStorage = game:GetService("ReplicatedStorage")
+
+-- RemoteEvent to handle the click (you must create this in ReplicatedStorage)
+local clickEvent = replicatedStorage:WaitForChild("ClickEvent")
+
+button.Text = "Auto Click: OFF"
+
+button.MouseButton1Click:Connect(function()
+    autoClicking = not autoClicking
+    button.Text = "Auto Click: " .. (autoClicking and "ON" or "OFF")
+
+    while autoClicking do
+        clickEvent:FireServer()
+        wait(0.2) -- Adjust how fast you want it to click (0.2s = 5 clicks/sec)
+    end
+end)
